@@ -2,12 +2,11 @@
 <html>
 <head>
     <title>Crop Stage Prediction</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <div class="container">
-        <h2>Crop Stage Prediction</h2>
+        <h2>🌾 Crop Stage Prediction 🌱</h2>
         <form method="POST">
             <label for="crop_stage">Select Crop Stage:</label>
             <select name="crop_stage" required class="form-control">
@@ -16,19 +15,20 @@
                     <option value="{{ stage }}">{{ stage }}</option>
                 {% endfor %}
             </select>
-            <button type="submit" class="btn btn-primary btn-block">Predict</button>
+            <button type="submit">Predict</button>
         </form>
 
         {% if result %}
-            <div class="result mt-4">
-                <h4>Prediction Result:</h4>
-                <ul>
-                    {% for key, value in result.items() %}
-                        <li><strong>{{ key }}:</strong> {{ value }}</li>
-                    {% endfor %}
-                </ul>
+            <div class="result">
+                {% for key, value in result.items() %}
+                    <div class="result-card">
+                        <h5>{{ key }}</h5>
+                        <p>{{ value }}</p>
+                    </div>
+                {% endfor %}
             </div>
         {% endif %}
+        <footer>Designed with ❤️ for Agriculture</footer>
     </div>
 </body>
 </html>
